@@ -106,8 +106,8 @@ jobs:
       - id: run-fix-sast
         uses: veracode/veracode-fix-for-sca@feature/sast-workflow
         env:
-          VERACODE_API_KEY_ID: '${{ secrets.VERACODE_API_ID }}'
-          VERACODE_API_KEY_SECRET: '${{ secrets.VERACODE_API_KEY }}'
+          VERACODE_API_KEY_ID: '${{ secrets.VERACODE_API_ID_QA }}'
+          VERACODE_API_KEY_SECRET: '${{ secrets.VERACODE_API_KEY_QA }}'
           CLI_PATH: ${{ runner.os == 'Windows' && steps.cli-setup-windows.outputs.cli-path || steps.cli-setup-unix.outputs.cli-path }}
           FIX_SAST_BACKEND_URL: 'api-agora-stage-107.stage.veracode.io'
         with:
@@ -115,10 +115,8 @@ jobs:
           pr-number: ${{ github.event.client_payload.issue_number }}
           sca-scan-run-id: ${{ github.event.client_payload.workflow_run_id }}
           sca-scan-artifact-id: ${{ github.event.client_payload.artifact_id }}
-          fix-remote: 'true'
           repository: ${{ github.event.client_payload.repository.full_name }}
           branch: ${{ github.event.client_payload.repository.branch }}
-          fix-sca-params: ${{ github.event.client_payload.fix_sast_params }}
           fix-sast-params: ${{ github.event.client_payload.fix_sast_params }}
           results-blob-sha: ${{ github.event.client_payload.results_blob_sha }}
           github-api-url: ${{ github.api_url }}
