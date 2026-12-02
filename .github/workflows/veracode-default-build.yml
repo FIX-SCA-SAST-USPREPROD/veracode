@@ -60,15 +60,9 @@ jobs:
       VERACODE_API_KEY_SECRET: '${{ secrets.VERACODE_API_KEY }}'
 
     steps:
-      - name: Install git-lfs
-        run: |
-          apt-get update
-          apt-get install -y git-lfs
-          git lfs install
       - uses: actions/checkout@v6
         with:
           path: 'veracode-helper'
-          lfs: true
 
       - uses: actions/checkout@v6
         with:
@@ -161,15 +155,9 @@ jobs:
       VERACODE_API_KEY_SECRET: '${{ secrets.VERACODE_API_KEY }}'
 
     steps:
-      - name: Install git-lfs
-        run: |
-          apt-get update
-          apt-get install -y git-lfs
-          git lfs install
       - uses: actions/checkout@v6
         with:
           path: 'veracode-helper'
-          # lfs: true
 
       - uses: actions/checkout@v6
         with:
