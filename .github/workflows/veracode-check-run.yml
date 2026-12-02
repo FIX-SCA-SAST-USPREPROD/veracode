@@ -75,7 +75,7 @@ jobs:
             "repository_name": "${{ inputs.repository_name }}",
             "repository_owner": "${{ inputs.repository_owner }}",
             "pull_request": {
-              "num": "${{ inputs.pull_request_num || (steps.find_pull_request.outcome == 'success' && fromJson(steps.find_pull_request.outputs.data)[0].state == 'open' && fromJson(steps.find_pull_request.outputs.data)[0].number) || '' }}"
+              "num": "${{ inputs.pull_request_num }}"
             },
             "check_run_id": ${{ fromJson(steps.create_check_run.outputs.data).id }},
             "branch": "${{ inputs.branch }}",
