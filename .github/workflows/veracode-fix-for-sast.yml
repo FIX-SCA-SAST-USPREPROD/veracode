@@ -51,22 +51,10 @@ jobs:
         shell: bash
         run: |
           cd veracode-helper/helper/cli
-          cliFile=$(ls -1 *.tar.gz 2>/dev/null | head -n 1)
-          if [[ -z "$cliFile" ]]; then
-            echo "Error: No .tar.gz file found in helper/cli directory"
-            ls -la
-            exit 1
-          fi
-          echo "Found CLI file: $cliFile"
-          file "$cliFile"
-          tar -zxvf "$cliFile"
-          cliPath=$(find . -type f -name "veracode" -print -quit)
-          if [[ -z "$cliPath" ]]; then
-            echo "Error: veracode was not found in the extracted archive"
-            exit 1
-          fi
-          cliPath=$(dirname "$cliPath")
-          cd "$cliPath"
+          cliFile=$(ls -1 *.tar.gz | head -n 1)
+          cliFileName=$(echo "$cliFile" | cut -c 1-$((${#cliFile}-7)))
+          tar -zxvf $cliFile
+          cd $cliFileName
           current_path=$(pwd)
           echo "cli-path=$current_path" >> $GITHUB_OUTPUT
 
