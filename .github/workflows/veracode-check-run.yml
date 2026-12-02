@@ -66,20 +66,6 @@ jobs:
           INPUT_HEAD_SHA: ${{ inputs.head_sha }}
           INPUT_DETAILS_URL: "https://github.com/${{ github.repository }}/actions/runs/${{ inputs.run_id }}"
 
-      # The GitHub App no longer sends the PR number for SAST events, so when it is not
-      # provided, look up the PR that contains this commit. Best effort: never fail the run.
-      - name: Find associated pull request
-        if: ${{ inputs.pull_request_num == '' }}
-        id: find_pull_request
-        continue-on-error: true
-        uses: octokit/request-action@v3.0.0
-        with:
-          route: GET /repos/{owner}/{repo}/commits/{sha}/pulls
-        env:
-          GITHUB_TOKEN: ${{ inputs.github_token }}
-          INPUT_OWNER: ${{ inputs.repository_owner }}
-          INPUT_REPO: ${{ inputs.repository_name }}
-          INPUT_SHA: ${{ inputs.head_sha }}
 
       - name: Create metadata
         id: create-metadata-json
